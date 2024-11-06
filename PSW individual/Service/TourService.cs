@@ -4,6 +4,7 @@ using PSW_individual.Model;
 using PSW_individual.Model.Enums;
 using PSW_individual.Repository;
 using PSW_individual.Service.Interface;
+using System.Net.NetworkInformation;
 
 namespace PSW_individual.Service
 {
@@ -34,8 +35,8 @@ namespace PSW_individual.Service
         }
         public void AddKeyPoint(long tourId, KeyPointDTO keyPointDTO)
         {
-            SavePictureFile(keyPointDTO);
             Tour tour = Get(tourId);
+            SavePictureFile(keyPointDTO);
             tour.AddKeyPoint(keyPointDTO);
             _tourRepository.Update(tour);
         }
@@ -55,21 +56,20 @@ namespace PSW_individual.Service
             }
         }
 
-
-
         public Tour Get(long id)
         {
             return _tourRepository.Get(id);
         }
 
-        public Tour GetByAuthorId(long authorId)
+      
+
+        public List<Tour> GetByAuthorAndStatus(User loggedAuthor, string statusString)
         {
-            throw new NotImplementedException();
+            bool success = Enum.TryParse(statusString, out TourStatus status);
+            if (!success) throw new Exception("Exception during getting tours by statys: unsupported enumeration: TourStatus");
+            return _tourRepository.GetByAuthorIdAndStatus(loggedAuthor.Id, status);
         }
 
-        public Tour GetByStatus(string status)
-        {
-            throw new NotImplementedException();
-        }
+       
     }
 }

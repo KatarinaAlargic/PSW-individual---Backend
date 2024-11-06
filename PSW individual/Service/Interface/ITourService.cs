@@ -7,9 +7,7 @@ namespace PSW_individual.Service.Interface
     {
         Tour Add(TourDTO tourDTO, User loggedUser);
         Tour Get(long id);
-        Tour GetByStatus(string status);
-        Tour GetByAuthorId(long authorId);
+        List<Tour> GetByAuthorAndStatus(User loggedAuthor, string status);
         void AddKeyPoint(long tourId, KeyPointDTO keyPointDTO);
-
     }
 }

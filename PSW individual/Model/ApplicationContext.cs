@@ -51,6 +51,7 @@ namespace PSW_individual.Model
 
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.SeedUser();
             modelBuilder.SeedTourCategory();
 
             modelBuilder.Entity<User>()

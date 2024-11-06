@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using PSW_individual.Configuration;
 using PSW_individual.Model;
@@ -84,6 +85,14 @@ builder.Services.AddScoped<KeyPointRepository>();
 builder.Services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(
+           Path.Combine(builder.Environment.ContentRootPath, "static")),
+    RequestPath = "/static"
+});
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PSW_individual.Model;
 using PSW_individual.Model.Enums;
+using System.Linq;
 
 namespace PSW_individual.Repository
 {
@@ -9,16 +10,14 @@ namespace PSW_individual.Repository
         public TourRepository(ApplicationContext context) : base(context)
         {
         }
-
-        public Tour GeByAuthorsId(long authorId)
+        public List<Tour> GetByAuthorIdAndStatus(long authorId, TourStatus status)
         {
-            //  return ApplicationContext.Users.Include(x => x.Interests).ThenInclude(i => i.Category).FirstOrDefault(x => x.Username == username && !x.Deleted);
-            return ApplicationContext.Tours.FirstOrDefault(x => x.AuthorId == authorId && !x.Deleted);
+            return ApplicationContext.Tours.Where(x => x.Status == status && x.AuthorId == authorId && !x.Deleted).ToList();
         }
 
-        public Tour GetByStatus(TourStatus status)
+        public Tour Get(long id)
         {
-            return ApplicationContext.Tours.FirstOrDefault(x => x.Status == status && !x.Deleted);
+            return ApplicationContext.Tours.Include(x => x.Category).Include(x=> x.Author).Where(x => x.Id == id && !x.Deleted).SingleOrDefault();
         }
 
     }

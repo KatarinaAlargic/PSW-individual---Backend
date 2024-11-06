@@ -21,26 +21,8 @@ namespace PSW_individual.Controllers
         }
 
 
-        [Authorize]        //
-        [HttpPost]
-        public IActionResult Add(TourDTO tourDTO)
-        {
-            try
-            {
-              
-                Tour tour = _tourService.Add(tourDTO, GetCurrentUser());
-
-                return Ok(TourDTO.ConvertToDTO(tour));
-            }
-
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-        }
-
-        [AllowAnonymous]        //
-        [HttpPost]
+        [AllowAnonymous]
+        [HttpGet]
         [Route("{tourId}")]
         public IActionResult Get([FromRoute] long tourId)
         {
@@ -58,17 +40,17 @@ namespace PSW_individual.Controllers
             }
         }
 
-        [AllowAnonymous]        //
-        [HttpPost]
-        [Route("addKeyPoints/{tourId}")]
-        public IActionResult AddKeyPoints([FromForm] KeyPointDTO keyPointDTO, [FromRoute] long tourId)
+        [Authorize(Roles = "TourAuthor")]
+        [HttpGet]
+        [Route("status/{status}")]
+        public IActionResult GetByAuthorAndStatus([FromRoute] string status)
         {
             try
             {
 
-                _tourService.AddKeyPoint(tourId, keyPointDTO);
+                List<Tour> tours = _tourService.GetByAuthorAndStatus(GetCurrentUser(), status);
 
-                return Ok();
+                return Ok(TourDTO.ConvertToDTOList(tours));
             }
 
             catch (Exception ex)
@@ -76,5 +58,39 @@ namespace PSW_individual.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [Authorize(Roles = "TourAuthor")]
+        [HttpPost]
+        public IActionResult Add(TourDTO tourDTO)
+        {
+            try
+            {
+                Tour tour = _tourService.Add(tourDTO, GetCurrentUser());
+                return Ok(TourDTO.ConvertToDTO(tour));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [Authorize(Roles = "TourAuthor")]
+        [HttpPost]
+        [Route("addKeyPoints/{tourId}")]
+        public IActionResult AddKeyPoints([FromForm] KeyPointDTO keyPointDTO, [FromRoute] long tourId)
+        {
+            try
+            {
+                _tourService.AddKeyPoint(tourId, keyPointDTO);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+      
+
     }
 }

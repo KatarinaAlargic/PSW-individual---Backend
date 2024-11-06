@@ -157,6 +157,30 @@ namespace PSW_individual.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Deleted = false,
+                            Email = "kalargic@gmail.com",
+                            Name = "Admin",
+                            Password = "$2a$10$rv1H2CMRSEvw8APD1YihGeijcqykh0tlyhJO/fs2GQDYWkhPNJFDC",
+                            Role = 0,
+                            Surname = "Adminovic",
+                            Username = "admin"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Deleted = false,
+                            Email = "kalargic@gmail.com",
+                            Name = "Autor",
+                            Password = "$2a$10$rv1H2CMRSEvw8APD1YihGeijcqykh0tlyhJO/fs2GQDYWkhPNJFDC",
+                            Role = 1,
+                            Surname = "Autoric",
+                            Username = "author"
+                        });
                 });
 
             modelBuilder.Entity("UserInterest", b =>
