@@ -1,0 +1,15 @@
+﻿using PSW_individual.DTO;
+using PSW_individual.Model;
+
+namespace PSW_individual.Service.Interface
+{
+    public interface IUserService
+    {
+        User Get(long id);
+        IEnumerable<User> GetAll();
+        User GetUserWithUsername(string username);
+    //  public User Update(int id, UserDTO userDTO);
+        IEnumerable<User> GetByIds(IEnumerable<long> ids);
+        User Registrate(RegistrationDTO registrationDTO);
+    }
+}

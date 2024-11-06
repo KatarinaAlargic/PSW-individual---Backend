@@ -1,0 +1,79 @@
+﻿using Microsoft.EntityFrameworkCore;
+using PSW_individual.Configuration;
+using PSW_individual.Seed;
+using System.Collections.Generic;
+using System.Reflection.Emit;
+using System.Security.Cryptography;
+
+namespace PSW_individual.Model
+{
+    public class ApplicationContext : DbContext
+    {
+        public static ProjectConfiguration _configuration;
+
+        public ApplicationContext(ProjectConfiguration configuration)
+        {
+            if (configuration != null)
+            {
+                _configuration = configuration;
+            }
+        }
+        // public ApplicationContext(DbContextOptions options) : base(options) { }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Tour> Tours { get; set; }
+        public DbSet<TourCategory> TourCategories { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (optionsBuilder.IsConfigured)
+            {
+                return;
+            }
+
+            optionsBuilder.UseNpgsql(_configuration.DatabaseConfiguration.ConnectionString);
+
+            //     BackgroundJob.Enqueue(() => Console.WriteLine("My first handfire job!"));           
+
+        }
+        public void SetTestConnectionString(string testConnectionString)
+        {
+            _configuration.DatabaseConfiguration.ConnectionString = testConnectionString;
+        }
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            //  modelBuilder.Ignore<DomainEvent>();
+
+
+
+
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.SeedTourCategory();
+
+            modelBuilder.Entity<User>()
+             .HasMany(u => u.Interests)
+             .WithMany()
+             .UsingEntity<Dictionary<string, object>>(
+             "UserInterest",
+             j => j.HasOne<TourCategory>().WithMany().HasForeignKey("InterestId"),
+             j => j.HasOne<User>().WithMany().HasForeignKey("UserId")
+             );
+
+
+            modelBuilder.Entity<Tour>()
+              .OwnsMany(t => t.KeyPoints, kp =>
+              {
+                  kp.WithOwner().HasForeignKey("TourId");
+                  kp.OwnsOne(k => k.Location, l =>
+                  {
+                      l.Property(loc => loc.Longitude).HasColumnName("Longitude");
+                      l.Property(loc => loc.Latitude).HasColumnName("Latitude");
+                  });
+              });
+
+        }
+    }
+}

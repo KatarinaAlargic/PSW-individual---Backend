@@ -1,0 +1,109 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using PSW_individual.Configuration;
+using PSW_individual.Model;
+using PSW_individual.Repository;
+using PSW_individual.Service;
+using PSW_individual.Service.Interface;
+using System.Text;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+//builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    options.RequireHttpsMetadata = false;
+    options.SaveToken = false;
+    options.TokenValidationParameters = new TokenValidationParameters()
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidAudience = builder.Configuration["ProjectConfiguration:Jwt:Audience"],
+        ValidIssuer = builder.Configuration["ProjectConfiguration:Jwt:Issuer"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["ProjectConfiguration:Jwt:Key"]))
+    };
+    options.Events = new JwtBearerEvents
+    {
+        OnAuthenticationFailed = context =>
+        {
+            Console.WriteLine("Authentication failed: " + context.Exception.Message);
+            return Task.CompletedTask;
+        },
+        OnChallenge = context =>
+        {
+            Console.WriteLine("Challenge error: " + context.ErrorDescription);
+            return Task.CompletedTask;
+        }
+    };
+});
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("Admin", policy => policy.RequireRole("Admin"));
+    options.AddPolicy("TourAuthor", policy => policy.RequireRole("TourAuthor"));
+    options.AddPolicy("Tourist", policy => policy.RequireRole("Tourist"));
+});
+
+builder.Services.AddCors(o => o.AddPolicy("MyPolicy", builder =>
+{
+    builder.AllowAnyMethod()
+                   .AllowAnyHeader()
+                   .WithOrigins("http://localhost:5173") // Specify your frontend URL
+                   .AllowCredentials(); // Allow credentials
+}
+));
+
+
+builder.Services.AddDbContext<ApplicationContext>(optionsBuilder =>
+{
+    optionsBuilder.UseNpgsql(builder.Configuration["ProjectConfiguration:DatabaseConfiguration:ConnectionString"]);
+    optionsBuilder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+});
+
+ProjectConfiguration config = new ProjectConfiguration();
+builder.Configuration.Bind("ProjectConfiguration", config);
+builder.Services.AddSingleton(config);
+
+
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<TourRepository>();
+builder.Services.AddScoped<ITourService, TourService>();
+builder.Services.AddScoped<TourCategoryRepository>();
+builder.Services.AddScoped<ITourCategoryService, TourCategoryService>();
+builder.Services.AddScoped<KeyPointRepository>();
+
+builder.Services.AddEndpointsApiExplorer();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+
+app.UseCors("MyPolicy");
+
+app.UseHttpsRedirection();
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+
+app.MapControllers();
+
+app.Run();
+
+public partial class Program { }
