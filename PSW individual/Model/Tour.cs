@@ -12,7 +12,7 @@ namespace PSW_individual.Model
         public long CategoryId { get; set; }
         public TourCategory Category { get; set; }
         public double Price { get; set; }
-        public DateOnly Date { get; set; }
+        public DateTime DateTime { get; set; }
         public TourStatus Status { get; set; }
 
         public long AuthorId { get; set; }
@@ -22,7 +22,7 @@ namespace PSW_individual.Model
 
         public Tour() { }
 
-        public Tour(string name, string description, TourDifficulty difficulty, long categoryId, TourCategory category, double price, DateOnly date, TourStatus status, long authorId, User author, List<KeyPoint> keyPoints)
+        public Tour(string name, string description, TourDifficulty difficulty, long categoryId, TourCategory category, double price, DateTime dateTime, TourStatus status, long authorId, User author, List<KeyPoint> keyPoints)
         {
             Name = name;
             Description = description;
@@ -30,12 +30,13 @@ namespace PSW_individual.Model
             CategoryId = categoryId;
             Category = category;
             Price = price;
-            Date = date;
+            DateTime = dateTime;
             Status = status;
             AuthorId = authorId;
             Author = author;
             KeyPoints = keyPoints;
         }
+
         public void AddKeyPoints(List<KeyPointDTO> keyPointDTOs)
         {
             foreach (KeyPointDTO dto in keyPointDTOs)
@@ -53,5 +54,35 @@ namespace PSW_individual.Model
             KeyPoints.Add(keyPoint);
         }
 
+        public void Publish()
+        {
+            if (KeyPoints.Count < 2)
+            {
+                throw new Exception("Only tours with at least 2 key points can be published.");
+            }
+            if (Status != TourStatus.Draft)
+            {
+                throw new Exception("Only draft tours can be published.");
+            }
+            if (DateTime < DateTime.UtcNow)
+            {
+                throw new Exception("Only future tours can be published.");
+            }
+
+            Status = TourStatus.Published;
+        }
+
+        public void Cancel()
+        {
+            if (Status != TourStatus.Published)
+            {
+                throw new Exception("Only published tours can be canceled.");
+            }
+            if (DateTime - DateTime.UtcNow <= TimeSpan.FromHours(24)) { 
+                throw new Exception("The tour can only be canceled more than 24h before it is scheduled.");
+            }
+
+            Status = TourStatus.Canceled;
+        }
     }
 }

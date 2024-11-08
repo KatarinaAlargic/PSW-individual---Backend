@@ -90,7 +90,42 @@ namespace PSW_individual.Controllers
             }
         }
 
-      
+       [Authorize(Roles = "TourAuthor")]
+        [HttpGet]
+        [Route("publish/{tourId}")]
+        public IActionResult Publish([FromRoute] long tourId)
+        {
+            try
+            {
+
+                _tourService.Publish(GetCurrentUser(), tourId);
+
+                return Ok();
+            }
+
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [Authorize(Roles = "TourAuthor")]
+        [HttpGet]
+        [Route("cancel/{tourId}")]
+        public IActionResult Cancel([FromRoute] long tourId)
+        {
+            try
+            {
+
+                _tourService.Cancel(GetCurrentUser(), tourId);
+
+                return Ok();
+            }
+
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
 
     }
 }

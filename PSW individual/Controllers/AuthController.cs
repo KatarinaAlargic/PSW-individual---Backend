@@ -62,7 +62,7 @@ namespace PSW_individual.Controllers
                 _configuration.Jwt.Issuer,
                 _configuration.Jwt.Audience,
                 claims,
-                expires: DateTime.UtcNow.AddMinutes(15), // Set to expire in 15 minutes
+                expires: DateTime.UtcNow.AddDays(1), // Set to expire in 15 minutes
                 signingCredentials: signIn
             );
 

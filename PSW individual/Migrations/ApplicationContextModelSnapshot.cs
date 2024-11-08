@@ -36,8 +36,8 @@ namespace PSW_individual.Migrations
                     b.Property<long>("CategoryId")
                         .HasColumnType("bigint");
 
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("Deleted")
                         .HasColumnType("boolean");
@@ -143,6 +143,9 @@ namespace PSW_individual.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<double>("Points")
+                        .HasColumnType("double precision");
+
                     b.Property<int>("Role")
                         .HasColumnType("integer");
 
@@ -166,6 +169,7 @@ namespace PSW_individual.Migrations
                             Email = "kalargic@gmail.com",
                             Name = "Admin",
                             Password = "$2a$10$rv1H2CMRSEvw8APD1YihGeijcqykh0tlyhJO/fs2GQDYWkhPNJFDC",
+                            Points = 0.0,
                             Role = 0,
                             Surname = "Adminovic",
                             Username = "admin"
@@ -177,6 +181,7 @@ namespace PSW_individual.Migrations
                             Email = "kalargic@gmail.com",
                             Name = "Autor",
                             Password = "$2a$10$rv1H2CMRSEvw8APD1YihGeijcqykh0tlyhJO/fs2GQDYWkhPNJFDC",
+                            Points = 0.0,
                             Role = 1,
                             Surname = "Autoric",
                             Username = "author"

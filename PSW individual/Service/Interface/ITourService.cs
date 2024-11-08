@@ -9,5 +9,8 @@ namespace PSW_individual.Service.Interface
         Tour Get(long id);
         List<Tour> GetByAuthorAndStatus(User loggedAuthor, string status);
         void AddKeyPoint(long tourId, KeyPointDTO keyPointDTO);
+        void  Publish(User user, long tourId);
+        void Cancel(User user, long tourId);
+
     }
 }

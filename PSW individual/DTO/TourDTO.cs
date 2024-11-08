@@ -10,7 +10,7 @@ namespace PSW_individual.DTO
         public string Description { get; set; }
         public double Price { get; set; }
         public long CategoryId { get; set; }
-        public string Date { get; set; }
+        public string DateTime { get; set; }
         public string Difficulty { get; set; }
         public string? Status { get; set; }
         public long? AuthorId { get; set; }
@@ -20,14 +20,14 @@ namespace PSW_individual.DTO
 
         public TourDTO() { }
 
-        public TourDTO(long? id, string name, string description, double price, long categoryId, string date, string difficulty, string? status, long? authorId, string? authorFullName, string? categoryName, List<KeyPointDTO>? keyPoints)
+        public TourDTO(long? id, string name, string description, double price, long categoryId, string dateTime, string difficulty, string? status, long? authorId, string? authorFullName, string? categoryName, List<KeyPointDTO>? keyPoints)
         {
             Id = id;
             Name = name;
             Description = description;
             Price = price;
             CategoryId = categoryId;
-            Date = date;
+            DateTime = dateTime;
             Difficulty = difficulty;
             Status = status;
             AuthorId = authorId;
@@ -47,7 +47,7 @@ namespace PSW_individual.DTO
                 CategoryId = tour.CategoryId,
                 Difficulty = tour.Difficulty.ToString(),
                 Status = tour.Status.ToString(),
-                Date = tour.Date.ToString(),
+                DateTime = tour.DateTime.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
                 AuthorId = tour.AuthorId,
                 AuthorFullName = (tour.Author != null) ? tour.Author.Name + " " + tour.Author.Surname : "",
                 CategoryName = (tour.Category != null) ? tour.Category.Name : "",
