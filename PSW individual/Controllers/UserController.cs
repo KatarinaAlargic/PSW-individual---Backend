@@ -48,27 +48,24 @@ namespace PSW_individual.Controllers
         }
 
         [Authorize]
+        [Route("points")]
+        [HttpGet]
+        public IActionResult GetPoints()
+        {
+            User user = GetCurrentUser();
+
+            return Ok(user.Points);
+
+        }
+
+
+        [Authorize]
         [Route("whoami")]
         [HttpGet]
         public IActionResult GetUser()
         {
             User user = GetCurrentUser();
-
             return Ok(UserDTO.ConvertToDTO(user));
-
-        }
-
-
-        [Authorize(Roles = "Tourist")]
-        [Route("whoami2")]
-        [HttpGet]
-        public IActionResult GetUser2()
-        {
-             User user = GetCurrentUser();
-
-            //   return Ok(UserDTO.ConvertToDTO(user));
-            return Ok(user);
-
         }
 
     }

@@ -11,5 +11,7 @@ namespace PSW_individual.Service.Interface
     //  public User Update(int id, UserDTO userDTO);
         IEnumerable<User> GetByIds(IEnumerable<long> ids);
         User Registrate(RegistrationDTO registrationDTO);
+        void AddPointsToUsers(List<User> buyers, double price);
+        void SubtractPoints(User tourist, double pointsUsed);
     }
 }

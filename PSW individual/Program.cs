@@ -81,7 +81,9 @@ builder.Services.AddScoped<ITourService, TourService>();
 builder.Services.AddScoped<TourCategoryRepository>();
 builder.Services.AddScoped<ITourCategoryService, TourCategoryService>();
 builder.Services.AddScoped<KeyPointRepository>();
-
+builder.Services.AddScoped<PurchaseRepository>();
+builder.Services.AddScoped<IPurchaseService, PurchaseService>();
+builder.Services.AddScoped<EmailService>();
 builder.Services.AddEndpointsApiExplorer();
 
 var app = builder.Build();

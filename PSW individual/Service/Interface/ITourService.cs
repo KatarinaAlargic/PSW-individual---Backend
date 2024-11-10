@@ -11,6 +11,6 @@ namespace PSW_individual.Service.Interface
         void AddKeyPoint(long tourId, KeyPointDTO keyPointDTO);
         void  Publish(User user, long tourId);
         void Cancel(User user, long tourId);
-
+        List<Tour> GetAllPublished();
     }
 }

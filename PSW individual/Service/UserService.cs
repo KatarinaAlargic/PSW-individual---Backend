@@ -18,7 +18,7 @@ namespace PSW_individual.Service
         }
 
 
-        public User Registrate(RegistrationDTO registrationDTO) //TODO: check if username exists
+        public User Registrate(RegistrationDTO registrationDTO)
         {
 
             User user = new User
@@ -30,17 +30,10 @@ namespace PSW_individual.Service
                 Password = BCrypt.Net.BCrypt.HashPassword(registrationDTO.Password),
                 Role = UserRole.Tourist,
                 Deleted = false,
-      //          Blocked = false
-        };
+                Points = 0,
+                //          Blocked = false
+            };
 
-            //      var choosenCategories = _tourCategoryService.GetByIds(registrationDTO.InterestsIds);
-            //        var interests = new List<Interest>();
-            /*       foreach (var category in choosenCategories)
-                   {
-                       interests.Add(new Interest(category));
-                   }
-                   user.Interests = interests;
-            */
             user.Interests = _tourCategoryRepository.GetByIds(registrationDTO.InterestsIds);
 
             return _userRepository.Add(user);
@@ -73,7 +66,21 @@ namespace PSW_individual.Service
             return _userRepository.GetByIds(ids);
         }
 
+        public void AddPointsToUsers(List<User> users, double points)
+        {
+            foreach (User user in users)
+            {
+                user.AddPoints(points);
+                _userRepository.Update(user);
+            }
 
+        }
+
+        public void SubtractPoints(User user, double points)
+        {
+            user.SubstractPoints(points);
+            _userRepository.Update(user);
+        }
     }
 
 

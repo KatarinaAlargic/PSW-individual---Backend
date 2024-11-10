@@ -26,5 +26,29 @@ namespace PSW_individual.Model
             Interests = interests;
             Points = points;
         }
+
+        public void AddPoints(double points)
+        {
+            if (points <= 0)
+            {
+                throw new Exception("Number of points must be a positive number.");
+            }
+            Points += points;
+        }
+
+        public void SubstractPoints(double points)
+        {
+            if(points > Points)
+            {
+                throw new Exception("Discount can't be higher than number of points.");
+            }
+            if (points <= 0)
+            {
+                throw new Exception("Discount must be a positive number.");
+            }
+
+            Points -= points;
+
+        }
     }
 }

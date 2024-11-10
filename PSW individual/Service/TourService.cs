@@ -10,10 +10,12 @@ namespace PSW_individual.Service
     public class TourService : ITourService
     {
         public readonly TourRepository _tourRepository;
+        public readonly IPurchaseService _purchaseService;
 
-        public TourService(TourRepository tourRepository)
+        public TourService(TourRepository tourRepository, IPurchaseService purchaseService)
         {
             _tourRepository = tourRepository;
+            _purchaseService = purchaseService;
         }
 
         public Tour Get(long id)
@@ -42,7 +44,7 @@ namespace PSW_individual.Service
         public void AddKeyPoint(long tourId, KeyPointDTO keyPointDTO)
         {
             Tour tour = Get(tourId);
-            SavePictureFile(keyPointDTO);
+            savePictureFile(keyPointDTO);
             tour.AddKeyPoint(keyPointDTO);
             _tourRepository.Update(tour);
         }
@@ -74,11 +76,13 @@ namespace PSW_individual.Service
                 throw new Exception("You can cancel only your tours.");
             }
             tour.Cancel();
+            _purchaseService.NotifyBuyersAboutTourCancellation(tour);
+
             _tourRepository.Update(tour);
 
         }
 
-        private async Task SavePictureFile(KeyPointDTO keyPointDTO)
+        private async Task savePictureFile(KeyPointDTO keyPointDTO)
         {
             if (keyPointDTO.PictureFile != null && keyPointDTO.PictureFile.Length > 0)
             {
@@ -90,6 +94,11 @@ namespace PSW_individual.Service
 
                 }
             }
+        }
+
+        public List<Tour> GetAllPublished()
+        {
+            return _tourRepository.GetAllPublished();
         }
     }
 }

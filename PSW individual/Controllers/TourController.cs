@@ -20,7 +20,24 @@ namespace PSW_individual.Controllers
             _tourService = tourService;
         }
 
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("")]
+        public IActionResult GetAllPublished()
+        {
+            try
+            {
 
+                List<Tour> tours = _tourService.GetAllPublished();
+
+                return Ok(TourDTO.ConvertToDTOList(tours));
+            }
+
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
         [AllowAnonymous]
         [HttpGet]
         [Route("{tourId}")]
