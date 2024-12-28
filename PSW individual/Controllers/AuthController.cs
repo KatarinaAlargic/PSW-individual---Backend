@@ -51,8 +51,7 @@ namespace PSW_individual.Controllers
                 new Claim(JwtRegisteredClaimNames.Iat, ((int)(DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalSeconds).ToString()),
                 new Claim("Id", user.Id.ToString()),
                 new Claim("Username", user.Username),
-                new Claim(ClaimTypes.Role, user.Role.ToString()) // Assigning the role "Admin" for demonstration purposes
-
+                new Claim(ClaimTypes.Role, user.Role.ToString()) 
             };
 
             SymmetricSecurityKey key = new(Encoding.UTF8.GetBytes(_configuration.Jwt.Key));

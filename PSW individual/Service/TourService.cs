@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Hangfire;
+using Microsoft.AspNetCore.Http;
 using PSW_individual.DTO;
 using PSW_individual.Model;
 using PSW_individual.Model.Enums;
 using PSW_individual.Repository;
 using PSW_individual.Service.Interface;
+using System.Linq.Expressions;
 
 namespace PSW_individual.Service
 {
@@ -38,7 +40,10 @@ namespace PSW_individual.Service
                 CategoryId = tourDTO.CategoryId,
                 AuthorId = loggedUser.Id,
             };
-            return _tourRepository.Add(tour);
+            Tour createdTour = _tourRepository.Add(tour);
+
+            BackgroundJob.Schedule<IJobService>(x => x.RemindTouristsAboutTour(tour.Id), tour.DateTime.AddDays(-2));
+            return createdTour;
         }
 
         public void AddKeyPoint(long tourId, KeyPointDTO keyPointDTO)
@@ -56,7 +61,7 @@ namespace PSW_individual.Service
             return _tourRepository.GetByAuthorIdAndStatus(loggedAuthor.Id, status);
         }
 
-        public void Publish(User user, long tourId)
+        public void Publish(User user, long tourId) //TODO: preporuci turu
         {
             Tour tour = Get(tourId);
             if (tour.AuthorId != user.Id)

@@ -1,3 +1,5 @@
+using Hangfire;
+using Hangfire.PostgreSql;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
@@ -84,7 +86,12 @@ builder.Services.AddScoped<KeyPointRepository>();
 builder.Services.AddScoped<PurchaseRepository>();
 builder.Services.AddScoped<IPurchaseService, PurchaseService>();
 builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<IJobService, JobService>();
+
 builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddHangfire(x => x.UsePostgreSqlStorage(builder.Configuration["ProjectConfiguration:DatabaseConfiguration:ConnectionString"]));
+builder.Services.AddHangfireServer();
 
 var app = builder.Build();
 
@@ -113,8 +120,15 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 
+app.UseHangfireDashboard();
+app.UseHangfireServer();
+
+RecurringJob.AddOrUpdate<IJobService>("Monthly reports", x => x.SendMonthlyReports(), Cron.Monthly);
+
+
 app.MapControllers();
 
 app.Run();
 
 public partial class Program { }
+

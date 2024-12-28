@@ -77,5 +77,29 @@ Thank you for your purchase! We’re excited to confirm your booking for the fol
             sendMail(tourist, text, subject);
         }
 
+        public void SendReminderOnTour(Tour tour, IEnumerable<User> tourists)
+        {
+            string subject = "Reminder: " + tour.Name + " is Just 2 Days Away! ";
+
+            foreach (var tourist in tourists)
+            {
+                string text = $@"Dear {tourist.Name},
+This is a reminder that your tour, '{tour.Name}', is scheduled for '{tour.DateTime.ToLocalTime():yyyy-MM-dd HH:mm}'.
+Best regards, {companyName}";
+
+                sendMail(tourist, text, subject);
+            }
+        }
+
+        public void SendMonthlyReport(User author)
+        {
+            string subject = "Your monthly report";
+
+            string text = $@"Dear {author.Name},
+PDF monthly report.
+Best regards, {companyName}";
+
+            sendMail(author, text, subject);
+        }
     }
 }
