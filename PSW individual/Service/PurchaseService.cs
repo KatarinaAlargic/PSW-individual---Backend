@@ -59,5 +59,11 @@ namespace PSW_individual.Service
             _userService.AddPointsToUsers(buyers, tour.Price);
             _emailService.SendTourCancellationNotification(tour, buyers);
         }
+
+        public bool HasTouristPurchasedTour(long touristId,long tourId)
+        {
+            Purchase p = _purchaseRepository.GetByTouristAndTour(touristId, tourId);
+            return _purchaseRepository.GetByTouristAndTour(touristId, tourId) != null;
+        }
     }
 }

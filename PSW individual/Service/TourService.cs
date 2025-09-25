@@ -105,5 +105,12 @@ namespace PSW_individual.Service
         {
             return _tourRepository.GetAllPublished();
         }
+
+        public bool DidHappenInLastMonth(long tourId)
+        {
+            Tour tour = Get(tourId);
+            DateTime oneMonthAgo = DateTime.Now.AddMonths(-1);
+            return tour.DateTime > oneMonthAgo && tour.DateTime <= DateTime.Now;
+        }
     }
 }

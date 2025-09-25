@@ -5,6 +5,11 @@ using System.Net.Mime;
 using MailKit.Security;
 using Microsoft.AspNetCore.Identity;
 using MimeKit;
+using PSW_individual.Repository;
+using PSW_individual.Service.Interface;
+using PSW_individual.DTO;
+using System.IO;
+using System.Diagnostics;
 
 namespace PSW_individual.Service
 {
@@ -14,7 +19,12 @@ namespace PSW_individual.Service
         private readonly string companyName = "Tourist company Touria";
         private readonly string email = "mailexample81@gmail.com";
         private readonly string auth = "nmpm qsgm dixv xkqg";
+        public readonly GradeRepository _gradeRepository;
 
+        public EmailService(GradeRepository gradeRepository)
+        {
+            _gradeRepository = gradeRepository;
+        }
 
         private void sendMail(User user, string text, string subject)
         {
@@ -91,15 +101,31 @@ Best regards, {companyName}";
             }
         }
 
+
         public void SendMonthlyReport(User author)
         {
             string subject = "Your monthly report";
 
             string text = $@"Dear {author.Name},
-PDF monthly report.
-Best regards, {companyName}";
+  This is your monthly report.
+  Best regards, {companyName}";
+
+            List<AvgGradeDTO> grades = _gradeRepository.GetMinAndMaxAvgGradeByAuthorId(author.Id);
+            text += "Your min and max grades from last month:$\n";
+
+            foreach (var grade in grades)
+            {
+                text += $"- {grade.TourName}: {grade.AvgValue} ({grade.Count} ratings)$\n";
+            }
+            if (grades.Count == 0)
+            {
+                text += "Nothing to show.$\n";
+            }
+
+
 
             sendMail(author, text, subject);
         }
+
     }
 }

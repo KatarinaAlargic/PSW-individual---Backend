@@ -87,6 +87,9 @@ builder.Services.AddScoped<PurchaseRepository>();
 builder.Services.AddScoped<IPurchaseService, PurchaseService>();
 builder.Services.AddScoped<EmailService>();
 builder.Services.AddScoped<IJobService, JobService>();
+builder.Services.AddScoped<GradeRepository>();
+builder.Services.AddScoped<IGradeService, GradeService>();
+
 
 builder.Services.AddEndpointsApiExplorer();
 
@@ -119,9 +122,8 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-
 app.UseHangfireDashboard();
-app.UseHangfireServer();
+app.UseHangfireServer();    //http://localhost:5052/hangfire
 
 RecurringJob.AddOrUpdate<IJobService>("Monthly reports", x => x.SendMonthlyReports(), Cron.Monthly);
 

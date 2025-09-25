@@ -24,6 +24,8 @@ namespace PSW_individual.Model
         public DbSet<Tour> Tours { get; set; }
         public DbSet<TourCategory> TourCategories { get; set; }
         public DbSet<Purchase> Purchases { get; set; }
+        public DbSet<Grade> Grades { get; set; }
+
 
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
