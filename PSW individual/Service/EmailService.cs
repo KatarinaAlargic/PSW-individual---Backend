@@ -19,11 +19,16 @@ namespace PSW_individual.Service
         private readonly string companyName = "Tourist company Touria";
         private readonly string email = "mailexample81@gmail.com";
         private readonly string auth = "nmpm qsgm dixv xkqg";
-        public readonly GradeRepository _gradeRepository;
 
-        public EmailService(GradeRepository gradeRepository)
+        public readonly GradeRepository _gradeRepository;
+        public readonly PurchaseRepository _purchaseRepository;
+        public readonly IUserService _userService;
+
+        public EmailService(GradeRepository gradeRepository, PurchaseRepository purchaseRepository, IUserService userService)
         {
             _gradeRepository = gradeRepository;
+            _purchaseRepository = purchaseRepository;
+            _userService = userService;
         }
 
         private void sendMail(User user, string text, string subject)
@@ -106,24 +111,38 @@ Best regards, {companyName}";
         {
             string subject = "Your monthly report";
 
-            string text = $@"Dear {author.Name},
-  This is your monthly report.
-  Best regards, {companyName}";
+            string text = $"Dear {author.Name}, \nHere is your monthly report for your tours last month:\n";
 
-            List<AvgGradeDTO> grades = _gradeRepository.GetMinAndMaxAvgGradeByAuthorId(author.Id);
-            text += "Your min and max grades from last month:$\n";
+            List<PurchaseReportDTO> purchases = _purchaseRepository.GetAuthorPurchasesForLastMonth(author.Id);
+            List<AvgGradeDTO> avgGrades = _gradeRepository.GetMinAndMaxAvgGradeByAuthorId(author.Id);
 
-            foreach (var grade in grades)
+            text += "\n\nTour Sales:\n";
+
+            if (purchases.Count == 0)
             {
-                text += $"- {grade.TourName}: {grade.AvgValue} ({grade.Count} ratings)$\n";
-            }
-            if (grades.Count == 0)
-            {
-                text += "Nothing to show.$\n";
+                text += "Nothing to show.\n";
             }
 
+            foreach (var purchase in purchases)
+            {
+                text += $"- {purchase.TourName}: {purchase.Count} purchases\n";
+            }
+
+            
+            text += "\n\nBest-rated and lowest-rated tours:\n";
 
 
+            foreach (var avgGrade in avgGrades)
+            {
+                text += $"- {avgGrade.TourName}: {avgGrade.AvgValue} ({avgGrade.Count} ratings)\n";
+            }
+            if (avgGrades.Count == 0)
+            {
+                text += "Nothing to show.\n";
+            }
+
+            text += "\n\nBest regards,\n" + companyName;
+        
             sendMail(author, text, subject);
         }
 

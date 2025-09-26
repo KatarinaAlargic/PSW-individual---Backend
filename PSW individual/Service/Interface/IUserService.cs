@@ -13,5 +13,6 @@ namespace PSW_individual.Service.Interface
         User Registrate(RegistrationDTO registrationDTO);
         void AddPointsToUsers(List<User> buyers, double price);
         void SubtractPoints(User tourist, double pointsUsed);
+        void RewardAuthor();
     }
 }

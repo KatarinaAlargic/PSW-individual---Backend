@@ -50,5 +50,14 @@ namespace PSW_individual.Model
             Points -= points;
 
         }
+
+        public void Reward()
+        {
+            if(Role != UserRole.TourAuthor)
+            {
+                throw new Exception("Only tour authors can be rewarded");
+            }
+            AddPoints(1);
+        }
     }
 }

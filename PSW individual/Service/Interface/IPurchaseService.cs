@@ -1,4 +1,5 @@
-﻿using PSW_individual.Model;
+﻿using PSW_individual.DTO;
+using PSW_individual.Model;
 
 namespace PSW_individual.Service.Interface
 {

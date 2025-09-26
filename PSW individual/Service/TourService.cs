@@ -112,5 +112,10 @@ namespace PSW_individual.Service
             DateTime oneMonthAgo = DateTime.Now.AddMonths(-1);
             return tour.DateTime > oneMonthAgo && tour.DateTime <= DateTime.Now;
         }
+
+        public List<Tour> GetByRewardedAuthor()
+        {
+            return _tourRepository.GetByRewardedAuthor();
+        }
     }
 }

@@ -73,7 +73,6 @@ namespace PSW_individual.Service
                 user.AddPoints(points);
                 _userRepository.Update(user);
             }
-
         }
 
         public void SubtractPoints(User user, double points)
@@ -81,7 +80,17 @@ namespace PSW_individual.Service
             user.SubstractPoints(points);
             _userRepository.Update(user);
         }
-    }
 
+        public void RewardAuthor()
+        {
+            List<User> authorForRewarding = _userRepository.GetAuthorsForRewarding();
+            foreach (var author in authorForRewarding)
+            {
+                author.Reward();
+                _userRepository.Update(author);
+            }
+        }
+
+    }
 
 }

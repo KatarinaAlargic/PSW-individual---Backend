@@ -13,5 +13,6 @@ namespace PSW_individual.Service.Interface
         void Cancel(User user, long tourId);
         List<Tour> GetAllPublished();
         bool DidHappenInLastMonth(long tourId);
+        List<Tour> GetByRewardedAuthor();
     }
 }

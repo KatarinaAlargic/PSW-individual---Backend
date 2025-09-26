@@ -34,5 +34,10 @@ namespace PSW_individual.Repository
             // Group the tours based on the input IDs and recreate the list including duplicates
             return ids.SelectMany(id => tours.Where(tour => tour.Id == id)).ToList();
         }
+
+        public List<Tour> GetByRewardedAuthor()
+        {
+            return ApplicationContext.Tours.Include(x => x.Author).Where(x => x.Status == TourStatus.Published && x.Author.Points >= 5).ToList();
+        }
     }
 }

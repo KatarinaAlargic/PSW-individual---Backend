@@ -1,4 +1,5 @@
-﻿using PSW_individual.Model;
+﻿using PSW_individual.DTO;
+using PSW_individual.Model;
 using PSW_individual.Repository;
 using PSW_individual.Service.Interface;
 
@@ -12,7 +13,8 @@ namespace PSW_individual.Service
         public readonly TourRepository _tourRepository;
 
 
-        public PurchaseService(PurchaseRepository purchaseRepository, EmailService emailService, IUserService userService, TourRepository tourRepository) { 
+        public PurchaseService(PurchaseRepository purchaseRepository, EmailService emailService, IUserService userService, TourRepository tourRepository)
+        {
             _purchaseRepository = purchaseRepository;
             _emailService = emailService;
             _userService = userService;
@@ -38,12 +40,12 @@ namespace PSW_individual.Service
             }
 
             double finalPrice = priceWithoutDiscount - pointsUsed;
-            
+
             if (pointsUsed > 0)
             {
                 _userService.SubtractPoints(tourist, pointsUsed);
             }
-   
+
             _emailService.SendPurchaseConfirmation(tourist, boughtTours, priceWithoutDiscount, pointsUsed);
 
         }
@@ -60,10 +62,11 @@ namespace PSW_individual.Service
             _emailService.SendTourCancellationNotification(tour, buyers);
         }
 
-        public bool HasTouristPurchasedTour(long touristId,long tourId)
+        public bool HasTouristPurchasedTour(long touristId, long tourId)
         {
             Purchase p = _purchaseRepository.GetByTouristAndTour(touristId, tourId);
             return _purchaseRepository.GetByTouristAndTour(touristId, tourId) != null;
         }
-    }
+
+    }  
 }

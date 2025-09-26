@@ -31,6 +31,39 @@ namespace PSW_individual.Repository
         {
             return ApplicationContext.Users.Where(u => u.Role == Model.Enums.UserRole.TourAuthor).ToList();
         }
+
+        public List<User> GetAuthorsForRewarding()
+        {
+            DateTime firstOfThisMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+            DateTime firstOfLastMonth = firstOfThisMonth.AddMonths(-1);
+
+            var authorSales = ApplicationContext.Purchases
+                .Include(x => x.Tour)
+                .Where(x => x.Tour.DateTime >= firstOfLastMonth && x.Tour.DateTime < firstOfThisMonth && !x.Deleted && !x.Tour.Deleted)
+                .GroupBy(x => x.Tour.AuthorId)
+                .Select(g => new
+                {
+                    AuthorId = g.Key,
+                    SoldCount = g.Count()
+                })
+                .ToList();
+
+            var maxSold = authorSales.Max(a => a.SoldCount);
+
+            var topAuthorIds = authorSales
+      .Where(a => a.SoldCount == maxSold)
+      .Select(a => a.AuthorId)
+      .ToList();
+
+            var topAuthors = ApplicationContext.Users
+                .AsEnumerable()
+                .Where(a => topAuthorIds.Contains(a.Id))
+                .ToList();
+
+            return topAuthors;
+
+        }
     }
+
 
 }

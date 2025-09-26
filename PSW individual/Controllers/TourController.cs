@@ -38,6 +38,29 @@ namespace PSW_individual.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("rewarded")]
+        public IActionResult GetByRewardedAuthor()
+        {
+            try
+            {
+
+                List<Tour> tours = _tourService.GetByRewardedAuthor();
+
+                return Ok(TourDTO.ConvertToDTOList(tours));
+            }
+
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+
+            }
+        }
+
+
         [AllowAnonymous]
         [HttpGet]
         [Route("{tourId}")]
@@ -107,7 +130,7 @@ namespace PSW_individual.Controllers
             }
         }
 
-       [Authorize(Roles = "TourAuthor")]
+        [Authorize(Roles = "TourAuthor")]
         [HttpGet]
         [Route("publish/{tourId}")]
         public IActionResult Publish([FromRoute] long tourId)
