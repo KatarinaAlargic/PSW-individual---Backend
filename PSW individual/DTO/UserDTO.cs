@@ -11,11 +11,12 @@ namespace PSW_individual.DTO
         public string Email { get; set; }
         public string Role { get; set; }
         public double Points { get; set; }
+        public bool IsBlocked { get; set; }
         public List<TourCategory>? Interests { get; set; }
 
         public UserDTO() { }
 
-        public UserDTO(long id, string username, string name, string surname, string email, string role, double points, List<TourCategory>? interests)
+        public UserDTO(long id, string username, string name, string surname, string email, string role, double points, List<TourCategory>? interests, bool isBlocked)
         {
             Id = id;
             Username = username;
@@ -25,6 +26,7 @@ namespace PSW_individual.DTO
             Role = role;
             Points = points;
             Interests = interests;
+            IsBlocked = isBlocked;
         }
 
         public static UserDTO ConvertToDTO(User user)
@@ -38,7 +40,8 @@ namespace PSW_individual.DTO
                 Email = user.Email,
                 Role = user.Role.ToString(),
                 Points = user.Points,
-                Interests = user.Interests.ToList(),
+                Interests = user.Interests != null ? user.Interests.ToList() : new List<TourCategory>(),
+                IsBlocked = user.IsBlocked,
             };
         }
     }

@@ -39,5 +39,17 @@ namespace PSW_individual.Repository
         {
             return ApplicationContext.Tours.Include(x => x.Author).Where(x => x.Status == TourStatus.Published && x.Author.Points >= 5).ToList();
         }
+
+        public IEnumerable<long> GetMaliciousAuthorsIds()
+        {
+            return ApplicationContext.Tours
+               .Where(x => x.Status == TourStatus.Canceled)
+               .GroupBy(x => x.AuthorId)
+               .Where(g => g.Count() >= 10) 
+               .Select(g => g.Key)         
+               .ToList();
+
+
+        }
     }
 }

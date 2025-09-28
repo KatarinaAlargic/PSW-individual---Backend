@@ -13,9 +13,10 @@ namespace PSW_individual.Model
         public UserRole Role { get; set; }
         public IEnumerable<TourCategory> Interests { get; set; }
         public double Points {  get; set; }
+        public bool IsBlocked { get; set; }
         public User() { }
 
-        public User(string username, string password, string name, string surname, string email, UserRole role, IEnumerable<TourCategory> interests, double points)
+        public User(string username, string password, string name, string surname, string email, UserRole role, IEnumerable<TourCategory> interests, double points, bool isBlocked)
         {
             Username = username;
             Password = password;
@@ -25,6 +26,7 @@ namespace PSW_individual.Model
             Role = role;
             Interests = interests;
             Points = points;
+            IsBlocked = isBlocked;
         }
 
         public void AddPoints(double points)

@@ -10,11 +10,13 @@ namespace PSW_individual.Service
     {
         private readonly UserRepository _userRepository;
         public readonly TourCategoryRepository _tourCategoryRepository;
+        public readonly TourRepository _tourRepository;
 
-        public UserService(UserRepository userRepository, TourCategoryRepository tourCategoryRepository)
+        public UserService(UserRepository userRepository, TourCategoryRepository tourCategoryRepository, TourRepository tourRepository)
         {
             _userRepository = userRepository;
             _tourCategoryRepository = tourCategoryRepository;
+            _tourRepository = tourRepository;
         }
 
 
@@ -31,7 +33,7 @@ namespace PSW_individual.Service
                 Role = UserRole.Tourist,
                 Deleted = false,
                 Points = 0,
-                //          Blocked = false
+                IsBlocked = false
             };
 
             user.Interests = _tourCategoryRepository.GetByIds(registrationDTO.InterestsIds);
@@ -101,6 +103,39 @@ namespace PSW_individual.Service
         {
             return _userRepository.GetInterestedUsers(tourCategoryId);
         }
+
+        public IEnumerable<User> GetMaliciousAuthors()
+        {
+            var ids = _tourRepository.GetMaliciousAuthorsIds();
+            return _userRepository.GetByIds(ids);
+        }
+
+        public User BlockUser(long id)
+        {
+            User user = _userRepository.Get(id);
+            if (user == null)
+            {
+                return null;
+            }
+
+            user.IsBlocked = true;
+            _userRepository.Update(user);
+            return user;
+        }
+
+        public User UnblockUser(long id)
+        {
+            User user = _userRepository.Get(id);
+            if (user == null)
+            {
+                return null;
+            }
+
+            user.IsBlocked = false;
+            _userRepository.Update(user);
+            return user;
+        }
+
     }
 
 }

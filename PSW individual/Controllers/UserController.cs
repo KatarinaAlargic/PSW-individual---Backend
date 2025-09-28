@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using PSW_individual.DTO;
 using PSW_individual.Model;
+using PSW_individual.Repository;
+using PSW_individual.Service;
 using PSW_individual.Service.Interface;
 
 namespace PSW_individual.Controllers
@@ -11,12 +13,13 @@ namespace PSW_individual.Controllers
     public class UserController : BaseController<User>
     {
         private readonly IUserService _userService;
+        private readonly EmailService _emailService;
 
 
-        public UserController(IUserService userService) : base(userService)
+        public UserController(IUserService userService, EmailService emailService) : base(userService)
         {
             _userService = userService;
-
+            _emailService = emailService;
         }
 
         [AllowAnonymous]
@@ -86,6 +89,44 @@ namespace PSW_individual.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+
+        [Authorize]
+        [HttpGet("getMaliciousAuthors")]
+        public IActionResult GetMaliciousAuthors()
+        {
+            var users = _userService.GetMaliciousAuthors();
+            return Ok(users);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("blockUser/{id}")]
+        public IActionResult BlockUser([FromRoute] long id)
+        {
+            User user = _userService.BlockUser(id);
+            if (user == null)
+            {
+                return BadRequest();
+            }
+            _emailService.SendBlockNotification(user);
+
+
+            return Ok(UserDTO.ConvertToDTO(user));
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("unblockUser/{id}")]
+        public IActionResult UnblockUser([FromRoute] long id)
+        {
+            User user = _userService.UnblockUser(id);
+            if (user == null)
+            {
+                return BadRequest();
+            }
+            _emailService.SendUnblockNotification(user);
+
+
+            return Ok(UserDTO.ConvertToDTO(user));
         }
     }
 

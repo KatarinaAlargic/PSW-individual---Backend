@@ -173,6 +173,43 @@ Best regards, {companyName}";
             sendMail(user, text, subject);
         }
 
+        public void SendBlockNotification(User user)
+        {
+            string subject = "Account Blocked Notification";
+
+            string text = $"Dear {user.Name},\n\n";
+            text += "We want to inform you that your account has been temporarily blocked due to repeated violations of our system rules.\n";
+            text += "While your account is blocked, you will not be able to log in or use our services.\n\n";
+            text += "If you believe this action was taken in error, please contact our support team for further assistance.\n\n";
+            text += "Best regards,\n";
+            text += companyName;
+
+            sendMail(user, text, subject);
+        }
+        public void SendUnblockNotification(User user)
+        {
+            string subject = "Account Unblocked Notification";
+
+            string text = $"Dear {user.Name},\n\n";
+            text += "We are happy to inform you that your account is unblocked.\n";
+            text += "You are able to log in and use our services.\n\n";
+            text += "Best regards,\n";
+            text += companyName;
+
+            sendMail(user, text, subject);
+        }
+
+        public void ProblemReportedNotification(User user, Tour tour)
+        {
+            string subject = "Account Unblocked Notification";
+
+            string text = $"Dear {user.Name},\n\n";
+            text += $"You have new problem reported on tour {tour.Name}.\n";
+            text += "Best regards,\n";
+            text += companyName;
+
+            sendMail(user, text, subject);
+        }
     }
 }
 

@@ -39,5 +39,9 @@ namespace PSW_individual.Repository
             return purchases;
         }
 
+        public bool IsTourPurchasedByTourist(long touristId, long tourId)
+        {
+            return ApplicationContext.Purchases.Where(x => x.TourId == tourId && x.TouristId == touristId && !x.Deleted).FirstOrDefault() != null;
+        }
     }
 }

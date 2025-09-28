@@ -22,6 +22,82 @@ namespace PSW_individual.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PSW_individual.EventSourcing.Infrastructure.DomainEventEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("AggregateId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Data")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<long>("EventId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("OccurredOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DomainEvents");
+                });
+
+            modelBuilder.Entity("PSW_individual.EventSourcing.Model.Problem.Problem", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("InitialVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("TourId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TourId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Problems");
+                });
+
             modelBuilder.Entity("PSW_individual.Model.Grade", b =>
                 {
                     b.Property<long>("Id")
@@ -197,6 +273,9 @@ namespace PSW_individual.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool>("IsBlocked")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -229,6 +308,7 @@ namespace PSW_individual.Migrations
                             Id = 1L,
                             Deleted = false,
                             Email = "kalargic@gmail.com",
+                            IsBlocked = false,
                             Name = "Admin",
                             Password = "$2a$10$rv1H2CMRSEvw8APD1YihGeijcqykh0tlyhJO/fs2GQDYWkhPNJFDC",
                             Points = 0.0,
@@ -241,6 +321,7 @@ namespace PSW_individual.Migrations
                             Id = 2L,
                             Deleted = false,
                             Email = "kalargic@gmail.com",
+                            IsBlocked = false,
                             Name = "Autor",
                             Password = "$2a$10$rv1H2CMRSEvw8APD1YihGeijcqykh0tlyhJO/fs2GQDYWkhPNJFDC",
                             Points = 0.0,
@@ -263,6 +344,25 @@ namespace PSW_individual.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UserInterest");
+                });
+
+            modelBuilder.Entity("PSW_individual.EventSourcing.Model.Problem.Problem", b =>
+                {
+                    b.HasOne("PSW_individual.Model.Tour", "Tour")
+                        .WithMany()
+                        .HasForeignKey("TourId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PSW_individual.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tour");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("PSW_individual.Model.Grade", b =>

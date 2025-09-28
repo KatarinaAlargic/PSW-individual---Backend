@@ -39,7 +39,7 @@ namespace PSW_individual.Controllers
 
             User user = _userService.GetUserWithUsername(login.Username);
 
-            if (user == null || !BCrypt.Net.BCrypt.Verify(login.Password, user.Password))
+            if (user == null || !BCrypt.Net.BCrypt.Verify(login.Password, user.Password) || user.IsBlocked)
             {
                 return BadRequest("Bad credentials!");
             }

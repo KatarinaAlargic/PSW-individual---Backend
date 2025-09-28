@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using PSW_individual.Configuration;
+using PSW_individual.EventSourcing.Application.BuisnessUseCases;
 using PSW_individual.Model;
 using PSW_individual.Repository;
 using PSW_individual.Service;
@@ -13,11 +14,7 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-//builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 
@@ -59,8 +56,8 @@ builder.Services.AddCors(o => o.AddPolicy("MyPolicy", builder =>
 {
     builder.AllowAnyMethod()
                    .AllowAnyHeader()
-                   .WithOrigins("http://localhost:5173") // Specify your frontend URL
-                   .AllowCredentials(); // Allow credentials
+                   .WithOrigins("http://localhost:5173") 
+                   .AllowCredentials(); 
 }
 ));
 
@@ -89,6 +86,13 @@ builder.Services.AddScoped<EmailService>();
 builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddScoped<GradeRepository>();
 builder.Services.AddScoped<IGradeService, GradeService>();
+builder.Services.AddScoped<ProblemRepository>();
+builder.Services.AddScoped<CreateProblem>();
+builder.Services.AddScoped<SolveProblem>();
+builder.Services.AddScoped<SendOnRevision>();
+builder.Services.AddScoped<RejectProblem>();
+builder.Services.AddScoped<ReturnProblem>();
+builder.Services.AddScoped<ProblemService>();
 
 
 builder.Services.AddEndpointsApiExplorer();
@@ -106,7 +110,6 @@ app.UseStaticFiles(new StaticFileOptions
 });
 
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

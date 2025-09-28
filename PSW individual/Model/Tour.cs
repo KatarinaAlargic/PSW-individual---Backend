@@ -84,5 +84,10 @@ namespace PSW_individual.Model
 
             Status = TourStatus.Canceled;
         }
+
+        internal int Count()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

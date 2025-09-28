@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PSW_individual.Configuration;
+using PSW_individual.EventSourcing.Infrastructure;
+using PSW_individual.EventSourcing.Model.Problem;
 using PSW_individual.Seed;
 using System.Collections.Generic;
 using System.Reflection.Emit;
@@ -25,6 +27,8 @@ namespace PSW_individual.Model
         public DbSet<TourCategory> TourCategories { get; set; }
         public DbSet<Purchase> Purchases { get; set; }
         public DbSet<Grade> Grades { get; set; }
+        public DbSet<DomainEventEntity> DomainEvents { get; set; }
+        public DbSet<Problem> Problems { get; set; }
 
 
 
@@ -37,8 +41,6 @@ namespace PSW_individual.Model
 
             optionsBuilder.UseNpgsql(_configuration.DatabaseConfiguration.ConnectionString);
 
-            //     BackgroundJob.Enqueue(() => Console.WriteLine("My first handfire job!"));           
-
         }
         public void SetTestConnectionString(string testConnectionString)
         {
@@ -48,11 +50,6 @@ namespace PSW_individual.Model
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //  modelBuilder.Ignore<DomainEvent>();
-
-
-
-
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.SeedUser();
@@ -78,6 +75,7 @@ namespace PSW_individual.Model
                       l.Property(loc => loc.Latitude).HasColumnName("Latitude");
                   });
               });
+            modelBuilder.Ignore<DomainEvent>();
 
         }
     }

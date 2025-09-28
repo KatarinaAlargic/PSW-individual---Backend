@@ -16,5 +16,9 @@ namespace PSW_individual.Service.Interface
         void RewardAuthor();
         void UpdateInterests(User user, List<long> interestIds);
         IEnumerable<User> GetInterestedUsers(long tourCategoryId);
+        IEnumerable<User> GetMaliciousAuthors();
+        User BlockUser(long id);
+        User UnblockUser(long id);
+
     }
 }
