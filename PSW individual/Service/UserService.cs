@@ -91,6 +91,17 @@ namespace PSW_individual.Service
             }
         }
 
+        public void UpdateInterests(User user, List<long> interestIds)
+        {
+            var interests = _tourCategoryRepository.GetByIds(interestIds);
+            user.Interests = interests;
+            _userRepository.Update(user);
+        }
+        public IEnumerable<User> GetInterestedUsers(long tourCategoryId)
+        {
+            return _userRepository.GetInterestedUsers(tourCategoryId);
+        }
     }
 
 }
+

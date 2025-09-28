@@ -11,11 +11,11 @@ namespace PSW_individual.DTO
         public string Email { get; set; }
         public string Role { get; set; }
         public double Points { get; set; }
-        //  Interests
+        public List<TourCategory>? Interests { get; set; }
 
         public UserDTO() { }
 
-        public UserDTO(long id, string username, string name, string surname, string email, string role, double points)
+        public UserDTO(long id, string username, string name, string surname, string email, string role, double points, List<TourCategory>? interests)
         {
             Id = id;
             Username = username;
@@ -24,6 +24,7 @@ namespace PSW_individual.DTO
             Email = email;
             Role = role;
             Points = points;
+            Interests = interests;
         }
 
         public static UserDTO ConvertToDTO(User user)
@@ -36,7 +37,8 @@ namespace PSW_individual.DTO
                 Surname = user.Surname,
                 Email = user.Email,
                 Role = user.Role.ToString(),
-                Points = user.Points
+                Points = user.Points,
+                Interests = user.Interests.ToList(),
             };
         }
     }

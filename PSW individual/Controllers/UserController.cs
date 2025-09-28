@@ -68,6 +68,25 @@ namespace PSW_individual.Controllers
             return Ok(UserDTO.ConvertToDTO(user));
         }
 
+        [Authorize]
+        [Route("updateInterests")]
+        [HttpPost]
+        public IActionResult UpdateInterests(List<long> interestIds)
+        {
+            try
+            {
+                User user = GetCurrentUser();
+
+                _userService.UpdateInterests(user, interestIds);
+
+                return Ok();
+            }
+
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 
 }

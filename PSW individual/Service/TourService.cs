@@ -13,11 +13,13 @@ namespace PSW_individual.Service
     {
         public readonly TourRepository _tourRepository;
         public readonly IPurchaseService _purchaseService;
+        public readonly EmailService _emailService;
 
-        public TourService(TourRepository tourRepository, IPurchaseService purchaseService)
+        public TourService(TourRepository tourRepository, IPurchaseService purchaseService, EmailService emailService)
         {
             _tourRepository = tourRepository;
             _purchaseService = purchaseService;
+            _emailService = emailService;
         }
 
         public Tour Get(long id)
@@ -69,6 +71,7 @@ namespace PSW_individual.Service
                 throw new Exception("You can publish only your tours.");
             }
             tour.Publish();
+            _emailService.RecommendTour(tour);
             _tourRepository.Update(tour);
 
         }

@@ -9,6 +9,7 @@ namespace PSW_individual.DTO
         public string Comment { get; set;}
         public long TourId { get; set;}
         public long? UserId { get; set;}
+        public string? UserName { get; set;}
 
         public GradeDTO()
         {
@@ -31,6 +32,7 @@ namespace PSW_individual.DTO
                 Comment = grade.Comment,
                 TourId = grade.TourId,
                 UserId = grade.UserId,
+                UserName = grade.User.Name + " " + grade.User.Surname,
             };
         }
 

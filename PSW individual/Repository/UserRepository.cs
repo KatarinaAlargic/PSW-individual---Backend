@@ -13,8 +13,7 @@ namespace PSW_individual.Repository
 
         public User GetUserWithUsername(string username)
         {
-            //  return ApplicationContext.Users.Include(x => x.Interests).ThenInclude(i => i.Category).FirstOrDefault(x => x.Username == username && !x.Deleted);
-            return ApplicationContext.Users.FirstOrDefault(x => x.Username == username && !x.Deleted);
+            return ApplicationContext.Users.Include(x => x.Interests).FirstOrDefault(x => x.Username == username && !x.Deleted);
         }
 
         public IEnumerable<User> GetByIds(IEnumerable<long> ids)
@@ -51,9 +50,9 @@ namespace PSW_individual.Repository
             var maxSold = authorSales.Max(a => a.SoldCount);
 
             var topAuthorIds = authorSales
-      .Where(a => a.SoldCount == maxSold)
-      .Select(a => a.AuthorId)
-      .ToList();
+                .Where(a => a.SoldCount == maxSold)
+                .Select(a => a.AuthorId)
+                .ToList();
 
             var topAuthors = ApplicationContext.Users
                 .AsEnumerable()
@@ -63,6 +62,12 @@ namespace PSW_individual.Repository
             return topAuthors;
 
         }
+
+        public IEnumerable<User> GetInterestedUsers(long tourCategoryId)
+        {
+            return ApplicationContext.Users.Include(u => u.Interests).Where(u => u.Interests.Any(i => i.Id == tourCategoryId)).ToList();
+        }
+
     }
 
 

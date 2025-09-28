@@ -128,7 +128,7 @@ Best regards, {companyName}";
                 text += $"- {purchase.TourName}: {purchase.Count} purchases\n";
             }
 
-            
+
             text += "\n\nBest-rated and lowest-rated tours:\n";
 
 
@@ -142,9 +142,37 @@ Best regards, {companyName}";
             }
 
             text += "\n\nBest regards,\n" + companyName;
-        
+
             sendMail(author, text, subject);
+        }
+
+        public void RecommendTour(Tour createdTour)
+        {
+            List<User> users = _userService.GetInterestedUsers(createdTour.CategoryId).ToList();
+            foreach (var user in users)
+            {
+                sendRecommendation(user, createdTour);
+            }
+        }
+
+        private void sendRecommendation(User user, Tour createdTour)
+        {
+            string subject = "New tour recommendation";
+
+            string text = $"Dear {user.Name},\n\nWe have a new tour recommendation for you:\n";
+
+            text += "\nTour Info:\n";
+            text += $"Name: {createdTour.Name}\n";
+            text += $"Description: {createdTour.Description}\n";
+            text += $"Difficulty: {createdTour.Difficulty}\n";
+            text += $"Price: ${createdTour.Price}\n";
+            text += $"Date & Time: {createdTour.DateTime:dd.MM.yyyy HH:mm}\n"; 
+
+            text += "\nBest regards,\n" + companyName;
+
+            sendMail(user, text, subject);
         }
 
     }
 }
+

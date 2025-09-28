@@ -12,7 +12,7 @@ namespace PSW_individual.Repository
         }
         public List<Grade> GetByTourId(long tourId)
         {
-            return ApplicationContext.Grades.Where(x => x.TourId == tourId && !x.Deleted).ToList();
+            return ApplicationContext.Grades.Include(x => x.User).Where(x => x.TourId == tourId && !x.Deleted).ToList();
         }
         public Grade? GetByTourIdAndUserId(long tourId, long userId)
         {
@@ -69,7 +69,7 @@ namespace PSW_individual.Repository
                 .ToList();
 
             return result;
-        
+
         }
         /*   public AvgGradeDTO? GetMaxAvgGradeByAuthorId(long authorId)
           {

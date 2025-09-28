@@ -14,5 +14,7 @@ namespace PSW_individual.Service.Interface
         void AddPointsToUsers(List<User> buyers, double price);
         void SubtractPoints(User tourist, double pointsUsed);
         void RewardAuthor();
+        void UpdateInterests(User user, List<long> interestIds);
+        IEnumerable<User> GetInterestedUsers(long tourCategoryId);
     }
 }

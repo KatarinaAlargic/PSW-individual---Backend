@@ -3,7 +3,13 @@
     public class TourCategory : Entity
     {
         public string Name { get; set; }
-        public TourCategory() { }
-        public TourCategory(string name) { }
+
+        public TourCategory()
+        {
+        }
+        public TourCategory(string name)
+        {
+            Name = name;
+        }
     }
 }
